@@ -4,7 +4,7 @@
 
 **Oracle APEX – AutoUpgrade download and patch script**
 
-A Bash script for **Oracle Linux 10** that uses **Oracle AutoUpgrade (download mode)** to fetch the latest Oracle APEX and the latest APEX patch bundle from My Oracle Support (MOS). It installs the APEX patch into a PDB **only after you confirm it**.
+A Bash script for **Oracle Linux 8, 9 and 10** that uses **Oracle AutoUpgrade (download mode)** to fetch the latest Oracle APEX and the latest APEX patch bundle from My Oracle Support (MOS). It installs the APEX patch into a PDB **only after you confirm it**.
 
 `apex_db_autoupgrade.sh` runs on the **database server**. It:
 
@@ -59,7 +59,8 @@ AutoUpgrade only **downloads**. The script then installs the APEX patch itself w
 
 ## Requirements
 
-- Oracle Linux 10 (other RHEL-compatible Linux should work)
+- Oracle Linux 8, 9 or 10, or another RHEL-compatible Linux (developed on Oracle Linux 10)
+- Oracle Database in multitenant mode (CDB with PDBs); non-CDB databases are not supported
 - OS user `oracle`. **Do not run as root**: the script refuses to.
 - Java (system Java or `JAVA_HOME`)
 - `curl`, `unzip`
@@ -72,6 +73,8 @@ Install the prerequisites as root:
 ```bash
 sudo dnf install -y java-21-openjdk-headless unzip curl
 ```
+
+If your release has no Java 21 package, install another JDK and set `JAVA_HOME`.
 
 ---
 

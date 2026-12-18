@@ -6,7 +6,8 @@
 #  AutoUpgrade (download mode), then asks before installing the patch into
 #  a PDB. Static files come from the Oracle CDN, so no images are copied.
 #
-#  Platform : Oracle Linux 10 (bash), run as the "oracle" OS user
+#  Platform : Oracle Linux 8 / 9 / 10 (bash), run as the "oracle" OS user
+#  Database : multitenant only (CDB with PDBs)
 #  Based on : Mike Dietrich "AutoUpgrade Patching - Zero to Hero" Part 1 + 2,
 #             Daniel Overby Hansen "The easiest way to download APEX patches"
 #
@@ -468,5 +469,5 @@ case "${1:-}" in
     setup)   do_setup ;;
     run)     do_db ;;
     version) pick_java; "$JAVA" -jar "$AU_JAR" -version ;;
-    *) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+    *) sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac
