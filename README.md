@@ -1,3 +1,5 @@
+![OracleAPEX-Autopatch](OracleAPEX-Autopatch.png)
+
 # OracleAPEX-Autopatch
 
 **Oracle APEX – AutoUpgrade download and patch script**
