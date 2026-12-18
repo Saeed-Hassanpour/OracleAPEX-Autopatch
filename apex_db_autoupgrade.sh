@@ -52,7 +52,8 @@ hr()   { printf '%s\n' "--------------------------------------------------------
 confirm() {
     local answer
     while true; do
-        read -r -p "${c_cyn}$1 [yes/no]: ${c_off}" answer
+        # no input (e.g. cron / closed stdin) -> treat as "no"
+        read -r -p "${c_cyn}$1 [yes/no]: ${c_off}" answer || { echo; return 1; }
         case "${answer,,}" in
             y|yes) return 0 ;;
             n|no)  return 1 ;;
@@ -423,7 +424,7 @@ do_db() {
         [[ $first_loop -eq 1 ]] || show_apex_status "$bver"
         first_loop=0
         local pdb line mode ver
-        read -r -p "${c_cyn}Enter the PDB to patch (or 'q' to quit): ${c_off}" pdb
+        read -r -p "${c_cyn}Enter the PDB to patch (or 'q' to quit): ${c_off}" pdb || break
         pdb="${pdb^^}"
         [[ "$pdb" == "Q" ]] && break
         [[ "$pdb" =~ ^[A-Z0-9_\$#]+$ ]] || { warn "Invalid name."; continue; }
